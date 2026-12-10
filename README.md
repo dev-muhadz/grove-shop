@@ -44,14 +44,14 @@ grove/
 │   ├── product.js           Product detail page logic
 │   └── checkout.js          Mock multi-step checkout logic
 └── images/
-    └── products/         Self-contained SVG product illustrations (main + hover variants)
+    └── products/         Optimized local WebP product photos (main + selected alternate views)
 ```
 
 ## Product images
 
-The demo catalog uses locally stored SVG illustrations so the template works without an external image service or image CDN. Each catalog product has a primary SVG and a matching alternate SVG used for the card hover state.
+The demo catalog uses locally stored, optimized WebP photographs, so the storefront does not depend on an external image service or image CDN. Selected products have a meaningful alternate photograph for the card hover state; products without a suitable second view use a single image.
 
-These SVGs are intentionally lightweight demo artwork, not product photography. Buyers can replace the files in `images/products/` with their own product images while keeping the same filenames, or update the image paths in `js/mockData.js`.
+Photo source links and contributor credits are recorded in `images/IMAGE_SOURCES.md`. The images are included as demo content within the storefront template. Buyers can replace them with their own licensed product photography or update the image paths in `js/mockData.js`.
 
 ## Customizing the theme
 
