@@ -6,10 +6,10 @@
    ========================================================= */
 
 export const CATEGORIES = [
-  { id: "kitchen", name: "Kitchen & Table", image: "images/products/p-001.svg" },
-  { id: "textiles", name: "Textiles", image: "images/products/p-002.svg" },
-  { id: "lighting", name: "Lighting", image: "images/products/p-003.svg" },
-  { id: "outdoor", name: "Garden & Outdoor", image: "images/products/p-012.svg" },
+  { id: "kitchen", name: "Kitchen & Table", image: "images/products/p-005.webp" },
+  { id: "textiles", name: "Textiles", image: "images/products/p-002.webp" },
+  { id: "lighting", name: "Lighting", image: "images/products/p-007.webp" },
+  { id: "outdoor", name: "Garden & Outdoor", image: "images/products/p-008.webp" },
 ];
 
 /**
@@ -32,18 +32,18 @@ export const CATEGORIES = [
  */
 
 const PRODUCT_IMAGE_BY_SEED = {
-  pourover: ["images/products/p-001.svg", "images/products/p-001-alt.svg"],
-  linen: ["images/products/p-002.svg", "images/products/p-002-alt.svg"],
-  lamp: ["images/products/p-003.svg", "images/products/p-003-alt.svg"],
-  planter: ["images/products/p-004.svg", "images/products/p-004-alt.svg"],
-  dinner: ["images/products/p-005.svg", "images/products/p-005-alt.svg"],
-  throw: ["images/products/p-006.svg", "images/products/p-006-alt.svg"],
-  pendant: ["images/products/p-007.svg", "images/products/p-007-alt.svg"],
-  chair: ["images/products/p-008.svg", "images/products/p-008-alt.svg"],
-  napkin: ["images/products/p-009.svg", "images/products/p-009-alt.svg"],
-  skillet: ["images/products/p-010.svg", "images/products/p-010-alt.svg"],
-  shade: ["images/products/p-011.svg", "images/products/p-011-alt.svg"],
-  table: ["images/products/p-012.svg", "images/products/p-012-alt.svg"],
+  pourover: ["images/products/p-001.webp", "images/products/p-001-alt.webp"],
+  linen: ["images/products/p-002.webp"],
+  lamp: ["images/products/p-003.webp"],
+  planter: ["images/products/p-004.webp"],
+  dinner: ["images/products/p-005.webp"],
+  throw: ["images/products/p-006.webp"],
+  pendant: ["images/products/p-007.webp"],
+  chair: ["images/products/p-008.webp"],
+  napkin: ["images/products/p-009.webp", "images/products/p-009-alt.webp"],
+  skillet: ["images/products/p-010.webp", "images/products/p-010-alt.webp"],
+  shade: ["images/products/p-011.webp", "images/products/p-011-alt.webp"],
+  table: ["images/products/p-012.webp"],
 };
 
 const img = (seed) => {
