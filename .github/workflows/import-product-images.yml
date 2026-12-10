@@ -1,0 +1,107 @@
+name: Import local product photography
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-product-images.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download and optimize licensed Pexels photos
+        run: |
+          python -m pip install --upgrade pip pillow
+          python <<'PY'
+          from io import BytesIO
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from PIL import Image, ImageOps
+          
+          assets = [
+              ("p-001.webp", "https://images.pexels.com/photos/7937497/pexels-photo-7937497.jpeg?cs=srgb&dl=pexels-nicola-barts-7937497.jpg&fm=jpg"),
+              ("p-001-alt.webp", "https://images.pexels.com/photos/5745641/pexels-photo-5745641.jpeg?cs=srgb&dl=pexels-ryutaro-5745641.jpg&fm=jpg"),
+              ("p-002.webp", "https://images.pexels.com/photos/8251700/pexels-photo-8251700.jpeg?cs=srgb&dl=pexels-pnw-prod-8251700.jpg&fm=jpg"),
+              ("p-003.webp", "https://images.pexels.com/photos/34200624/pexels-photo-34200624.jpeg?cs=srgb&dl=pexels-pexels-user-2156421085-34200624.jpg&fm=jpg"),
+              ("p-004.webp", "https://images.pexels.com/photos/8058650/pexels-photo-8058650.jpeg?cs=srgb&dl=pexels-kseniya-budko-58499146-8058650.jpg&fm=jpg"),
+              ("p-005.webp", "https://images.pexels.com/photos/7472695/pexels-photo-7472695.jpeg?cs=srgb&dl=pexels-ramon-clemente-1097299-7472695.jpg&fm=jpg"),
+              ("p-006.webp", "https://images.pexels.com/photos/14641420/pexels-photo-14641420.jpeg?cs=srgb&dl=pexels-nati-87264186-14641420.jpg&fm=jpg"),
+              ("p-007.webp", "https://images.pexels.com/photos/15258325/pexels-photo-15258325.jpeg?cs=srgb&dl=pexels-santesson89-15258325.jpg&fm=jpg"),
+              ("p-008.webp", "https://images.pexels.com/photos/29952460/pexels-photo-29952460.jpeg?cs=srgb&dl=pexels-nguyendesigner-29952460.jpg&fm=jpg"),
+              ("p-009.webp", "https://images.pexels.com/photos/4856955/pexels-photo-4856955.jpeg?cs=srgb&dl=pexels-vie-studio-4856955.jpg&fm=jpg"),
+              ("p-009-alt.webp", "https://images.pexels.com/photos/17240972/pexels-photo-17240972.jpeg?cs=srgb&dl=pexels-masood-aslami-17240972.jpg&fm=jpg"),
+              ("p-010.webp", "https://images.pexels.com/photos/1435909/pexels-photo-1435909.jpeg?cs=srgb&dl=pexels-enginakyurt-1435909.jpg&fm=jpg"),
+              ("p-010-alt.webp", "https://images.pexels.com/photos/5639280/pexels-photo-5639280.jpeg?cs=srgb&dl=pexels-shameel-mukkath-3421394-5639280.jpg&fm=jpg"),
+              ("p-011.webp", "https://images.pexels.com/photos/10772182/pexels-photo-10772182.jpeg?cs=srgb&dl=pexels-nicole-queiroz-156397350-10772182.jpg&fm=jpg"),
+              ("p-011-alt.webp", "https://images.pexels.com/photos/6752283/pexels-photo-6752283.jpeg?cs=srgb&dl=pexels-rachel-claire-6752283.jpg&fm=jpg"),
+              ("p-012.webp", "https://images.pexels.com/photos/12277130/pexels-photo-12277130.jpeg?cs=srgb&dl=pexels-dada-_design-240566386-12277130.jpg&fm=jpg"),
+          ]
+          
+          output = Path("images/products")
+          output.mkdir(parents=True, exist_ok=True)
+          for filename, url in assets:
+              request = Request(url, headers={"User-Agent": "Grove-Template-Asset-Importer/1.0"})
+              with urlopen(request, timeout=45) as response:
+                  raw = response.read()
+              image = Image.open(BytesIO(raw))
+              image = ImageOps.exif_transpose(image).convert("RGB")
+              image.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
+              destination = output / filename
+              image.save(destination, "WEBP", quality=84, method=6)
+              print(f"{destination}: {image.width}x{image.height}, {destination.stat().st_size} bytes")
+          
+          expected = [name for name, _ in assets]
+          missing = [name for name in expected if not (output / name).is_file() or (output / name).stat().st_size < 1000]
+          if missing:
+              raise SystemExit(f"Missing or invalid images: {missing}")
+          PY
+
+      - name: Record photo sources and remove temporary importer
+        run: |
+          cat > images/IMAGE_SOURCES.md <<'EOF'
+          # Product photography sources
+          
+          The following photographs were downloaded from Pexels and optimized as local WebP assets for this demo storefront. Each source page displayed the Pexels Free license at the time of selection. Review the current license before redistributing this template or changing the assets.
+          
+          License: https://www.pexels.com/license/
+          
+          | Local file | Photographer | Original source |
+          |---|---|---|
+          | products/p-001.webp | Nicola Barts | https://www.pexels.com/photo/white-ceramic-cup-on-top-of-clear-glass-kettle-7937497/ |
+          | products/p-001-alt.webp | Ryutaro Tsukata | https://www.pexels.com/photo/fresh-drip-coffee-with-filter-5745641/ |
+          | products/p-002.webp | PNW Production | https://www.pexels.com/photo/white-linen-covering-a-bed-with-pillows-8251700/ |
+          | products/p-003.webp | Pexels User | https://www.pexels.com/photo/vintage-brass-table-lamp-with-elegant-shade-34200624/ |
+          | products/p-004.webp | Kseniya Budko | https://www.pexels.com/photo/plant-in-a-woven-basket-8058650/ |
+          | products/p-005.webp | Ramon Clemente | https://www.pexels.com/photo/ceramic-plates-on-the-table-7472695/ |
+          | products/p-006.webp | Nati | https://www.pexels.com/photo/close-up-of-white-and-beige-fabric-14641420/ |
+          | products/p-007.webp | Andrea De Santis | https://www.pexels.com/photo/close-up-of-a-glass-lamp-hanging-from-the-ceiling-15258325/ |
+          | products/p-008.webp | Pew Nguyen | https://www.pexels.com/photo/modern-outdoor-patio-with-white-wicker-chairs-29952460/ |
+          | products/p-009.webp | Vie Studio | https://www.pexels.com/photo/brown-leaves-on-white-table-napkins-4856955/ |
+          | products/p-009-alt.webp | Masood Aslami | https://www.pexels.com/photo/napkin-on-table-in-restaurant-17240972/ |
+          | products/p-010.webp | Engin Akyurt | https://www.pexels.com/photo/cast-iron-skillet-on-table-with-species-1435909/ |
+          | products/p-010-alt.webp | Shameel Mukkath | https://www.pexels.com/photo/a-baked-casserole-on-a-cast-iron-skillet-5639280/ |
+          | products/p-011.webp | Nicole Queiroz | https://www.pexels.com/photo/a-rattan-lampshade-10772182/ |
+          | products/p-011-alt.webp | Rachel Claire | https://www.pexels.com/photo/a-rattan-hanging-lamp-6752283/ |
+          | products/p-012.webp | dada_design | https://www.pexels.com/photo/brown-wooden-side-table-beside-an-armchair-12277130/ |
+          
+          EOF
+          git rm .github/workflows/import-product-images.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/products/*.webp images/IMAGE_SOURCES.md
+          git commit -m "Add optimized local product photography"
+          git push origin HEAD:main
