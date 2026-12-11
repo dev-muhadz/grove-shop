@@ -17,6 +17,8 @@
 <meta name="twitter:description" content="Explore product details and variants in the Grove storefront template.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/components.css">
@@ -67,7 +69,7 @@
 
 <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© 2026 Grove. Template for demonstration purposes.</span><span>Built with vanilla HTML, CSS &amp; JS</span></div></div></footer>
 <div class="drawer-overlay" data-mobile-nav-overlay></div>
-<nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile"><div style="display:flex;justify-content:space-between;align-items:center"><span class="brand"><span class="brand__mark">◆</span> Grove</span><button class="icon-btn" data-mobile-nav-close aria-label="Close menu">✕</button></div><ul><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="wishlist.html">Wishlist</a></li></ul></nav>
+<nav class="mobile-nav" id="mobile-nav" data-mobile-nav role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile navigation"><div style="display:flex;justify-content:space-between;align-items:center"><span class="brand"><span class="brand__mark">◆</span> Grove</span><button class="icon-btn" data-mobile-nav-close aria-label="Close menu">✕</button></div><ul><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="wishlist.html">Wishlist</a></li></ul></nav>
 <div class="drawer-overlay" data-cart-overlay></div>
 <aside class="drawer" data-cart-drawer role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true"><div class="drawer__header"><h3 id="cart-drawer-title">Your cart</h3><button class="icon-btn" data-cart-close aria-label="Close cart">✕</button></div><div class="drawer__body" data-cart-body></div><div class="drawer__footer" data-cart-footer></div></aside>
 <script type="module" src="js/mockData.js"></script><script type="module" src="js/cart.js"></script><script type="module" src="js/main.js"></script><script type="module" src="js/product.js"></script>

@@ -36,6 +36,19 @@ function initTheme() {
   });
 }
 
+/* Keep keyboard and screen-reader navigation inside an open modal drawer. */
+function isolateBackground(panel, overlay) {
+  const previousStates = new Map();
+  [...document.body.children].forEach((element) => {
+    if (element === panel || element === overlay || element.tagName === "SCRIPT") return;
+    previousStates.set(element, element.inert);
+    element.inert = true;
+  });
+  return () => previousStates.forEach((wasInert, element) => {
+    element.inert = wasInert;
+  });
+}
+
 /* ---------------- Mobile nav drawer ---------------- */
 function initMobileNav() {
   const nav = document.querySelector("[data-mobile-nav]");
@@ -45,11 +58,16 @@ function initMobileNav() {
   if (!nav || !overlay || !openBtn) return;
 
   nav.inert = true;
+  nav.setAttribute("aria-hidden", "true");
   let previousFocus = null;
+  let restoreBackground = null;
   const getFocusable = () => [...nav.querySelectorAll("a,button,input,select,textarea,[tabindex]:not([tabindex='-1'])")].filter((el) => !el.disabled && el.offsetParent !== null);
   const open = () => {
+    if (nav.classList.contains("is-open")) return;
     previousFocus = document.activeElement;
+    restoreBackground = isolateBackground(nav, overlay);
     nav.inert = false;
+    nav.setAttribute("aria-hidden", "false");
     nav.classList.add("is-open");
     overlay.classList.add("is-open");
     document.body.classList.add("nav-open");
@@ -59,9 +77,12 @@ function initMobileNav() {
   const close = () => {
     nav.classList.remove("is-open");
     nav.inert = true;
+    nav.setAttribute("aria-hidden", "true");
     overlay.classList.remove("is-open");
     document.body.classList.remove("nav-open");
     openBtn.setAttribute("aria-expanded", "false");
+    restoreBackground?.();
+    restoreBackground = null;
     previousFocus?.focus?.();
     previousFocus = null;
   };
@@ -240,10 +261,14 @@ function initCartDrawer() {
   if (!drawer) { renderCartDrawer(); return; }
 
   drawer.inert = true;
+  drawer.setAttribute("aria-hidden", "true");
   let previousFocus = null;
+  let restoreBackground = null;
   const getFocusable = () => [...drawer.querySelectorAll("a,button,input,select,textarea,[tabindex]:not([tabindex='-1'])")].filter((el) => !el.disabled && el.offsetParent !== null);
   const open = () => {
+    if (drawer.classList.contains("is-open")) return;
     previousFocus = document.activeElement;
+    restoreBackground = isolateBackground(drawer, overlay);
     drawer.inert = false;
     drawer.classList.add("is-open");
     overlay?.classList.add("is-open");
@@ -257,6 +282,8 @@ function initCartDrawer() {
     overlay?.classList.remove("is-open");
     document.body.classList.remove("cart-open");
     drawer.setAttribute("aria-hidden", "true");
+    restoreBackground?.();
+    restoreBackground = null;
     previousFocus?.focus?.();
     previousFocus = null;
   };

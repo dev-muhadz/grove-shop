@@ -17,6 +17,8 @@
 <meta name="twitter:description" content="View products saved to your Grove wishlist in this browser-based storefront demo.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/components.css">
@@ -76,7 +78,7 @@
 </footer>
 
 <div class="drawer-overlay" data-mobile-nav-overlay></div>
-<nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile">
+<nav class="mobile-nav" id="mobile-nav" data-mobile-nav role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile navigation">
   <div style="display:flex;justify-content:space-between;align-items:center">
     <span class="brand"><span class="brand__mark">◆</span> Grove</span>
     <button class="icon-btn" data-mobile-nav-close aria-label="Close menu">✕</button>
