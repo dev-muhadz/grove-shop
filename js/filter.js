@@ -71,7 +71,7 @@ function sync() {
     cb.checked = state.categories.has(cb.value);
   });
   const range = document.querySelector("[data-price-range]");
-  if (range) range.value = state.maxPrice;
+  if (range) { range.value = state.maxPrice; range.setAttribute("aria-valuetext", `Maximum price ${state.maxPrice}`); }
   document.querySelectorAll("[data-availability]").forEach((cb) => {
     cb.checked = cb.value === state.availability;
   });
@@ -105,6 +105,7 @@ function initPriceRange() {
   range.min = bounds.min;
   range.max = bounds.max;
   range.value = state.maxPrice;
+  range.setAttribute("aria-valuetext", `Maximum price ${state.maxPrice}`);
   range.addEventListener("input", () => {
     state.maxPrice = Number(range.value);
     sync();
