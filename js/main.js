@@ -440,7 +440,7 @@ function initHomePage() {
 
   document.querySelector("[data-newsletter-form]")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    showToast("You're on the list — welcome to Grove.");
+    showToast("Demo only — connect your email service to collect subscriptions.");
     e.target.reset();
   });
 }
