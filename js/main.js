@@ -243,8 +243,17 @@ function renderCartDrawer() {
   const lines = getCartLines();
   const count = getCartCount();
 
-  countEls.forEach((el) => { el.textContent = String(count); el.classList.toggle("is-visible", count > 0); });
-  wishCountEls.forEach((el) => { const n = getWishlistCount(); el.textContent = String(n); el.classList.toggle("is-visible", n > 0); });
+  countEls.forEach((el) => {
+    el.textContent = String(count);
+    el.classList.toggle("is-visible", count > 0);
+    el.closest("[data-cart-open]")?.setAttribute("aria-label", `Open cart, ${count} items`);
+  });
+  const wishCount = getWishlistCount();
+  wishCountEls.forEach((el) => {
+    el.textContent = String(wishCount);
+    el.classList.toggle("is-visible", wishCount > 0);
+    el.closest('a[href="wishlist.html"]')?.setAttribute("aria-label", `Wishlist, ${wishCount} items`);
+  });
 
   renderCartContents(body, footer);
   renderCartContents(

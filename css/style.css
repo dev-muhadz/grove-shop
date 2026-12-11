@@ -182,7 +182,7 @@ p { margin: 0 0 var(--space-4); color: var(--color-ink-soft); }
   padding: 3px;
 }
 .theme-switch button {
-  width: 18px; height: 18px; border-radius: 50%;
+  width: 24px; height: 24px; border-radius: 50%;
   border: 1px solid var(--color-line-strong);
   cursor: pointer; padding: 0;
 }
@@ -218,7 +218,7 @@ p { margin: 0 0 var(--space-4); color: var(--color-ink-soft); }
   grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
   gap: var(--space-6);
 }
-.footer-grid h4 { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-muted); }
+.footer-grid h2 { margin: 0; font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-muted); }
 .footer-grid ul { display: flex; flex-direction: column; gap: var(--space-2); }
 .footer-grid a { font-size: var(--fs-sm); color: var(--color-ink-soft); }
 .footer-grid a:hover { color: var(--color-accent); }
