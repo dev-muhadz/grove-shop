@@ -175,16 +175,36 @@ export function renderProductGrid(container, products) {
     const card = img.closest(".product-card");
     if (!card) return;
 
+    let loadState = "idle";
+    let lastAttemptAt = 0;
+    const retryCooldown = 3000;
+
+    img.addEventListener("load", () => {
+      loadState = "loaded";
+      card.classList.add("has-alt-image");
+    });
+
+    img.addEventListener("error", () => {
+      loadState = "failed";
+      card.classList.remove("has-alt-image");
+      img.removeAttribute("src");
+    });
+
     const loadAltImage = () => {
-      if (img.hasAttribute("src") || !img.dataset.altSrc) return;
-      img.addEventListener("load", () => card.classList.add("has-alt-image"), { once: true });
-      img.addEventListener("error", () => card.classList.remove("has-alt-image"), { once: true });
+      if (!img.dataset.altSrc || loadState === "loading" || loadState === "loaded") return;
+
+      const now = Date.now();
+      if (loadState === "failed" && now - lastAttemptAt < retryCooldown) return;
+
+      loadState = "loading";
+      lastAttemptAt = now;
+      card.classList.remove("has-alt-image");
       img.decoding = "async";
       img.src = img.dataset.altSrc;
     };
 
-    card.addEventListener("pointerenter", loadAltImage, { once: true });
-    card.addEventListener("focusin", loadAltImage, { once: true });
+    card.addEventListener("pointerenter", loadAltImage);
+    card.addEventListener("focusin", loadAltImage);
   });
 }
 
