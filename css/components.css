@@ -85,6 +85,10 @@
   .hero-slide__copy { padding: var(--space-6); }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; }
+}
+
 /* ---------- Category cards ---------- */
 .category-grid {
   display: grid;

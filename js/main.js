@@ -357,41 +357,40 @@ function initGlobalActions() {
 
 /* ---------------- Hero slider ---------------- */
 function initHeroSlider() {
-  const slides = document.querySelectorAll(".hero-slide");
+  const slides = [...document.querySelectorAll(".hero-slide")];
   const dotsWrap = document.querySelector("[data-hero-dots]");
   if (!slides.length) return;
-  let index = 0;
-  let timer;
-  let paused = false;
 
+  let index = 0;
   if (dotsWrap) {
-    dotsWrap.innerHTML = Array.from(slides, (_, i) => `<button aria-label="Go to slide ${i + 1}" data-dot="${i}"></button>`).join("");
+    dotsWrap.innerHTML = slides.map((_, i) =>
+      `<button type="button" aria-label="Show slide ${i + 1}" aria-pressed="${i === 0}" data-dot="${i}"></button>`
+    ).join("");
   }
   const dots = dotsWrap ? [...dotsWrap.querySelectorAll("button")] : [];
 
-  function show(i) {
-    index = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => s.classList.toggle("is-active", n === index));
-    dots.forEach((d, n) => d.classList.toggle("is-active", n === index));
+  function show(nextIndex) {
+    index = (nextIndex + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === index;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+      slide.setAttribute("aria-roledescription", "slide");
+      slide.setAttribute("aria-label", `${i + 1} of ${slides.length}`);
+      slide.inert = !active;
+    });
+    dots.forEach((dot, i) => {
+      const active = i === index;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-pressed", String(active));
+    });
   }
-  function restart() {
-    clearInterval(timer);
-    timer = setInterval(() => { if (!paused) show(index + 1); }, 5500);
-  }
-  const slider = document.querySelector(".hero-slider");
-  slider?.addEventListener("mouseenter", () => { paused = true; });
-  slider?.addEventListener("mouseleave", () => { paused = false; });
-  slider?.addEventListener("focusin", () => { paused = true; });
-  slider?.addEventListener("focusout", (e) => {
-    if (!slider.contains(e.relatedTarget)) paused = false;
-  });
 
-  document.querySelector("[data-hero-prev]")?.addEventListener("click", () => { show(index - 1); restart(); });
-  document.querySelector("[data-hero-next]")?.addEventListener("click", () => { show(index + 1); restart(); });
-  dots.forEach((d) => d.addEventListener("click", () => { show(Number(d.dataset.dot)); restart(); }));
+  document.querySelector("[data-hero-prev]")?.addEventListener("click", () => show(index - 1));
+  document.querySelector("[data-hero-next]")?.addEventListener("click", () => show(index + 1));
+  dots.forEach((dot) => dot.addEventListener("click", () => show(Number(dot.dataset.dot))));
 
   show(0);
-  restart();
 }
 
 /* ---------------- Home page renders ---------------- */
