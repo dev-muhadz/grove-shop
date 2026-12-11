@@ -9,7 +9,7 @@ License: https://www.pexels.com/license/
 | products/p-001.webp | Nicola Barts | https://www.pexels.com/photo/white-ceramic-cup-on-top-of-clear-glass-kettle-7937497/ |
 | products/p-001-alt.webp | Ryutaro Tsukata | https://www.pexels.com/photo/fresh-drip-coffee-with-filter-5745641/ |
 | products/p-002.webp | PNW Production | https://www.pexels.com/photo/white-linen-covering-a-bed-with-pillows-8251700/ |
-| products/p-003.webp | Pexels User | https://www.pexels.com/photo/vintage-brass-table-lamp-with-elegant-shade-34200624/ |
+| products/p-003.webp | cottonbro studio | https://www.pexels.com/photo/person-holding-gold-round-pendant-lamp-4107169/ |
 | products/p-004.webp | Kseniya Budko | https://www.pexels.com/photo/plant-in-a-woven-basket-8058650/ |
 | products/p-005.webp | Ramon Clemente | https://www.pexels.com/photo/ceramic-plates-on-the-table-7472695/ |
 | products/p-006.webp | Nati | https://www.pexels.com/photo/close-up-of-white-and-beige-fabric-14641420/ |
@@ -21,5 +21,5 @@ License: https://www.pexels.com/license/
 | products/p-010-alt.webp | Shameel Mukkath | https://www.pexels.com/photo/a-baked-casserole-on-a-cast-iron-skillet-5639280/ |
 | products/p-011.webp | Nicole Queiroz | https://www.pexels.com/photo/a-rattan-lampshade-10772182/ |
 | products/p-011-alt.webp | Rachel Claire | https://www.pexels.com/photo/a-rattan-hanging-lamp-6752283/ |
-| products/p-012.webp | dada_design | https://www.pexels.com/photo/brown-wooden-side-table-beside-an-armchair-12277130/ |
+| products/p-012.webp | Pușcaș Adryan | https://www.pexels.com/photo/modern-minimalist-wooden-side-table-furniture-33000100/ |
 
