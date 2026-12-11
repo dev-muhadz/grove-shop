@@ -69,19 +69,19 @@
   --color-surface-2: #F7F6F0;
   --color-ink: #191C15;
   --color-ink-soft: #3E4136;
-  --color-muted: #726F63;
+  --color-muted: #686557;
   --color-line: #D9D5C6;
   --color-line-strong: #C3BEAA;
 
   --color-accent: #2F5233;
   --color-accent-strong: #203A24;
   --color-accent-ink: #F6F4EC;
-  --color-brass: #A8813F;
+  --color-brass: #765A2C;
   --color-brass-soft: #E7D8B5;
 
   --color-danger: #A5402A;
   --color-success: #2F5233;
-  --color-focus: #A8813F;
+  --color-focus: #765A2C;
 
   --overlay: rgba(15, 16, 12, 0.5);
   color-scheme: light;
