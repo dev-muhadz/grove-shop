@@ -44,10 +44,12 @@ function initMobileNav() {
   const closeBtn = document.querySelector("[data-mobile-nav-close]");
   if (!nav || !overlay || !openBtn) return;
 
+  nav.inert = true;
   let previousFocus = null;
   const getFocusable = () => [...nav.querySelectorAll("a,button,input,select,textarea,[tabindex]:not([tabindex='-1'])")].filter((el) => !el.disabled && el.offsetParent !== null);
   const open = () => {
     previousFocus = document.activeElement;
+    nav.inert = false;
     nav.classList.add("is-open");
     overlay.classList.add("is-open");
     document.body.classList.add("nav-open");
@@ -56,6 +58,7 @@ function initMobileNav() {
   };
   const close = () => {
     nav.classList.remove("is-open");
+    nav.inert = true;
     overlay.classList.remove("is-open");
     document.body.classList.remove("nav-open");
     openBtn.setAttribute("aria-expanded", "false");
@@ -73,6 +76,7 @@ function initMobileNav() {
     if (e.key !== "Tab") return;
     const focusable = getFocusable();
     const first = focusable[0], last = focusable[focusable.length - 1];
+    if (!nav.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first)?.focus(); return; }
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
   });
@@ -235,10 +239,12 @@ function initCartDrawer() {
   const closeBtn = document.querySelector("[data-cart-close]");
   if (!drawer) { renderCartDrawer(); return; }
 
+  drawer.inert = true;
   let previousFocus = null;
   const getFocusable = () => [...drawer.querySelectorAll("a,button,input,select,textarea,[tabindex]:not([tabindex='-1'])")].filter((el) => !el.disabled && el.offsetParent !== null);
   const open = () => {
     previousFocus = document.activeElement;
+    drawer.inert = false;
     drawer.classList.add("is-open");
     overlay?.classList.add("is-open");
     document.body.classList.add("cart-open");
@@ -247,6 +253,7 @@ function initCartDrawer() {
   };
   const close = () => {
     drawer.classList.remove("is-open");
+    drawer.inert = true;
     overlay?.classList.remove("is-open");
     document.body.classList.remove("cart-open");
     drawer.setAttribute("aria-hidden", "true");
@@ -263,6 +270,7 @@ function initCartDrawer() {
     if (e.key !== "Tab") return;
     const focusable = getFocusable();
     const first = focusable[0], last = focusable[focusable.length - 1];
+    if (!drawer.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first)?.focus(); return; }
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
   });
