@@ -102,7 +102,7 @@ function renderPage(product) {
   let selectedColor = product.colors[0] || "";
   if (product.colors.length) {
     colorRow.style.display = "";
-    colorWrap.innerHTML = product.colors.map((c, i) => `<button type="button" class="swatch ${i === 0 ? "is-selected" : ""}" style="background:${c}" data-color="${c}" aria-label="Color ${c}" aria-pressed="${i === 0 ? "true" : "false"}></button>`).join("");
+    colorWrap.innerHTML = product.colors.map((c, i) => `<button type="button" class="swatch ${i === 0 ? "is-selected" : ""}" style="background:${c}" data-color="${c}" aria-label="Color ${c}" aria-pressed="${i === 0 ? "true" : "false"}"></button>`).join("");
     colorWrap.addEventListener("click", (e) => {
       const btn = e.target.closest(".swatch");
       if (!btn) return;
