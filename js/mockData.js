@@ -1,8 +1,9 @@
 /* =========================================================
    GROVE — Mock data layer
    Central source of truth for the storefront demo.
-   Swap this file for a real Fetch API call to your backend —
-   every module below only depends on the shapes exported here.
+   This file exports synchronous sample data for the storefront demo.
+   A real asynchronous API integration also requires updating the
+   modules that currently read these arrays and helper functions.
    ========================================================= */
 
 export const CATEGORIES = [
