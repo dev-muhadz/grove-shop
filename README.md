@@ -175,7 +175,7 @@ The product page also contains example shipping and returns wording in `product.
 
 ## 6. Update the links customers will use
 
-The home page and shop page include footer links for:
+The home page and shop page include clearly marked, non-clickable footer placeholders for:
 
 - Shipping and returns.
 - Order tracking.
@@ -183,7 +183,7 @@ The home page and shop page include footer links for:
 - Instagram.
 - Pinterest.
 
-These are **placeholders**, not working customer-service or social destinations. Replace each placeholder link in `index.html` and `shop.html` with the correct page or profile for your business. For example, connect Shipping & Returns to your real policy page and Contact Us to a support page or email address you actually manage.
+These are **placeholders**, not working customer-service or social destinations. They are displayed as plain text so visitors do not accidentally click a link that goes nowhere. In `index.html` and `shop.html`, replace each placeholder `<span>` with an `<a>` that points to the correct page or profile for your business. For example, connect Shipping & Returns to your real policy page and Contact Us to a support page or email address you actually manage.
 
 Order tracking also needs a real order-management or fulfilment service. Do not leave the placeholder links in place when you launch.
 
