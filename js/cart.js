@@ -5,18 +5,16 @@
    ========================================================= */
 
 import { getProductById } from "./mockData.js";
+import { STORE_CONFIG, formatCurrency } from "./storeConfig.js";
 
 const CART_KEY = "grove:cart";
 const WISHLIST_KEY = "grove:wishlist";
-const TAX_RATE = 0.075;
-const FREE_SHIPPING_THRESHOLD = 100;
-const SHIPPING_FLAT = 8;
-
-const PROMO_CODES = {
-  GROVE10: { type: "percent", value: 10 },
-  WELCOME15: { type: "percent", value: 15 },
-  FREESHIP: { type: "shipping", value: 0 },
-};
+const {
+  taxRate: TAX_RATE,
+  freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+  flatShippingRate: SHIPPING_FLAT,
+  promoCodes: PROMO_CODES,
+} = STORE_CONFIG;
 
 function readJSON(key, fallback) {
   try {
@@ -166,4 +164,4 @@ export function getCartTotals() {
   };
 }
 
-export const money = (n) => `$${n.toFixed(2)}`;
+export const money = formatCurrency;
