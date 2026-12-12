@@ -5,6 +5,7 @@
 
 import { PRODUCTS, CATEGORIES, getPriceBounds } from "./mockData.js";
 import { renderProductGrid } from "./main.js";
+import { money } from "./cart.js";
 
 const bounds = getPriceBounds();
 const state = {
@@ -49,7 +50,7 @@ function renderChips() {
   if (!wrap) return;
   const chips = [];
   state.categories.forEach((c) => chips.push({ label: CATEGORIES.find((x) => x.id === c)?.name || c, clear: () => state.categories.delete(c) }));
-  if (state.maxPrice < bounds.max) chips.push({ label: `Under $${state.maxPrice}`, clear: () => { state.maxPrice = bounds.max; } });
+  if (state.maxPrice < bounds.max) chips.push({ label: `Under ${money(state.maxPrice)}`, clear: () => { state.maxPrice = bounds.max; } });
   if (state.query) chips.push({ label: `“${state.query}”`, clear: () => { state.query = ""; const input = document.querySelector("[data-search-input]"); if (input) input.value = ""; } });
 
   wrap.innerHTML = chips.map((c, i) => `<span class="filter-chip" data-chip="${i}">${c.label}<button aria-label="Remove filter">×</button></span>`).join("");
@@ -71,12 +72,14 @@ function sync() {
     cb.checked = state.categories.has(cb.value);
   });
   const range = document.querySelector("[data-price-range]");
-  if (range) { range.value = state.maxPrice; range.setAttribute("aria-valuetext", `Maximum price ${state.maxPrice}`); }
+  if (range) { range.value = state.maxPrice; range.setAttribute("aria-valuetext", `Maximum price ${money(state.maxPrice)}`); }
   document.querySelectorAll("[data-availability]").forEach((cb) => {
     cb.checked = cb.value === state.availability;
   });
+  const priceMinLabel = document.querySelector("[data-price-min-label]");
+  if (priceMinLabel) priceMinLabel.textContent = money(bounds.min);
   const priceLabel = document.querySelector("[data-price-max-label]");
-  if (priceLabel) priceLabel.textContent = `$${state.maxPrice}`;
+  if (priceLabel) priceLabel.textContent = money(state.maxPrice);
 }
 
 function initCategoryCheckboxes() {
