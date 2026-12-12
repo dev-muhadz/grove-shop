@@ -108,6 +108,7 @@ p { margin: 0 0 var(--space-4); color: var(--color-ink-soft); }
   position: sticky; top: 0; z-index: 60;
   height: var(--header-h);
   display: flex; align-items: center;
+  background: var(--color-bg);
   background: color-mix(in srgb, var(--color-bg) 88%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-line);
