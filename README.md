@@ -163,6 +163,8 @@ Here are the main settings to review:
 
 The current example uses a 7.5% tax rate, free shipping from $100 and an $8 standard shipping fee. These are sample settings, not tax or delivery advice. Replace them with rules that are accurate for your business and the places where you sell. You can edit all of these values in one place, without searching through the cart calculations.
 
+For currency, use a valid three-letter currency code such as `USD`, `NGN` or `GBP`. Set the matching number-format locale too (for example, `en-US` or `en-NG`). The currency code controls the currency display; it does not convert your product prices. Enter your prices in the currency you choose.
+
 The product prices in `js/mockData.js` are numeric values. When you change the currency in `storeConfig.js`, product cards, the product page, cart, checkout and shop price filter all use the same currency formatter. Keep your prices, shipping rules and tax settings in the same currency.
 
 The demo promo codes are `GROVE10`, `WELCOME15` and `FREESHIP`. Change or remove them in `js/storeConfig.js` before presenting the store as your own.
