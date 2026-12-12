@@ -67,7 +67,8 @@ grove/
 │   └── components.css  Product cards, buttons, drawers, forms and UI pieces
 ├── js/
 │   ├── mockData.js     Demo products and categories
-│   ├── cart.js         Cart, wishlist, prices, shipping, tax and promo codes
+│   ├── cart.js         Cart, wishlist and order-total calculations
+│   ├── storeConfig.js  Currency, tax, shipping and demo promo settings
 │   ├── main.js         Shared navigation, themes, product cards and home page
 │   ├── filter.js       Shop search, filters and sorting
 │   ├── product.js     Product detail page behaviour
@@ -148,23 +149,25 @@ The included photographs are stored locally, so the storefront does not need an 
 
 ## 5. Set your prices, currency and delivery rules
 
-The sample catalogue uses US-dollar prices. The price display and order calculations are handled in **`js/cart.js`**.
+The sample catalogue uses US-dollar prices. Your main store settings now live together in **`js/storeConfig.js`**. This is the first file to open when you want to change the currency, tax, delivery charges or demo discount codes.
 
 Here are the main settings to review:
 
 | Setting | Where to find it | What it controls |
 |---|---|---|
-| Currency display | The `money()` function in `js/cart.js` | Currency symbol and number formatting |
-| Tax rate | `TAX_RATE` in `js/cart.js` | Demo tax calculation |
-| Free-shipping amount | `FREE_SHIPPING_THRESHOLD` | Order amount that qualifies for free shipping |
-| Standard shipping fee | `SHIPPING_FLAT` | Delivery fee below the free-shipping amount |
-| Discount codes | `PROMO_CODES` in `js/cart.js` | Demo promo codes and their discounts |
+| Currency | `currency` and `locale` in `js/storeConfig.js` | Currency symbol, format and number display |
+| Tax rate | `taxRate` in `js/storeConfig.js` | Demo tax calculation |
+| Free-shipping amount | `freeShippingThreshold` in `js/storeConfig.js` | Order amount that qualifies for free shipping |
+| Standard shipping fee | `flatShippingRate` in `js/storeConfig.js` | Delivery fee below the free-shipping amount |
+| Discount codes | `promoCodes` in `js/storeConfig.js` | Demo promo codes and their discounts |
 
-The current example uses a 7.5% tax rate, free shipping from $100 and an $8 standard shipping fee. These are sample settings, not tax or delivery advice. Replace them with rules that are accurate for your business and the places where you sell.
+The current example uses a 7.5% tax rate, free shipping from $100 and an $8 standard shipping fee. These are sample settings, not tax or delivery advice. Replace them with rules that are accurate for your business and the places where you sell. You can edit all of these values in one place, without searching through the cart calculations.
 
-The product prices in `js/mockData.js` are numeric values. If you change the currency, update the currency formatter and review the shipping, tax, promo-code and checkout wording together so the whole store stays consistent.
+The product prices in `js/mockData.js` are numeric values. When you change the currency in `storeConfig.js`, product cards, the product page, cart, checkout and shop price filter all use the same currency formatter. Keep your prices, shipping rules and tax settings in the same currency.
 
-The demo promo codes are `GROVE10`, `WELCOME15` and `FREESHIP`. Change or remove them in `js/cart.js` before presenting the store as your own.
+The demo promo codes are `GROVE10`, `WELCOME15` and `FREESHIP`. Change or remove them in `js/storeConfig.js` before presenting the store as your own.
+
+The product page also contains example shipping and returns wording in `product.html`. Update that paragraph to match your actual dispatch times, delivery charges, free-shipping conditions and returns policy. The cart's delivery calculation and the policy shown to customers should always agree.
 
 ---
 
@@ -227,7 +230,8 @@ Take a few minutes to work through this launch checklist:
 - [ ] Replace the Grove name, logo mark and brand references.
 - [ ] Add your real products, prices, descriptions, specifications and stock information.
 - [ ] Replace sample product photos with images you have permission to use.
-- [ ] Set your currency, tax, shipping and promotional rules.
+- [ ] Set your currency, tax, shipping and promotional rules in `js/storeConfig.js`.
+- [ ] Update the shipping and returns wording in `product.html` to match those rules.
 - [ ] Replace every footer placeholder with a real destination.
 - [ ] Connect the newsletter form to your email provider, or remove it.
 - [ ] Connect a real commerce backend and payment provider before accepting orders.
