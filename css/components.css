@@ -360,7 +360,7 @@
 .drawer-overlay.is-open { opacity: 1; pointer-events: auto; }
 
 .drawer {
-  position: fixed; top: 0; right: 0; height: 100dvh; width: min(420px, 100vw);
+  position: fixed; top: 0; right: 0; height: 100vh; height: 100dvh; width: min(420px, 100vw);
   background: var(--color-surface); z-index: 95;
   display: flex; flex-direction: column;
   transform: translateX(100%); transition: transform var(--transition-slow);
@@ -398,7 +398,7 @@
 
 /* ---------- Mobile nav drawer ---------- */
 .mobile-nav {
-  position: fixed; top: 0; left: 0; height: 100dvh; width: min(320px, 84vw);
+  position: fixed; top: 0; left: 0; height: 100vh; height: 100dvh; width: min(320px, 84vw);
   background: var(--color-surface); z-index: 95;
   transform: translateX(-100%); transition: transform var(--transition-slow);
   padding: var(--space-5); box-shadow: var(--shadow-lg);
