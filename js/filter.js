@@ -108,7 +108,7 @@ function initPriceRange() {
   range.min = bounds.min;
   range.max = bounds.max;
   range.value = state.maxPrice;
-  range.setAttribute("aria-valuetext", `Maximum price ${state.maxPrice}`);
+  range.setAttribute("aria-valuetext", `Maximum price ${money(state.maxPrice)}`);
   range.addEventListener("input", () => {
     state.maxPrice = Number(range.value);
     sync();
