@@ -429,6 +429,11 @@ function initHeroSlider() {
 
 /* ---------------- Home page renders ---------------- */
 function initHomePage() {
+  document.querySelectorAll("[data-hero-product-price]").forEach((label) => {
+    const product = getProductById(label.dataset.heroProductPrice);
+    if (product) label.textContent = `${product.title} — ${money(product.price)}`;
+  });
+
   const topSelling = document.querySelector("[data-top-selling]");
   if (topSelling) {
     const best = [...PRODUCTS].sort((a, b) => b.rating - a.rating).slice(0, 8);
